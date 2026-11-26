@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Internship Console</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{--bg:#eef1f9;--pn:#fff;--ln:#dfe4f1;--tx:#0e1530;--mu:#5b678a;--a:#2f6bff;--b:#7a5cff;--ok:#0f9d68;--bad:#e5484d;--hd:rgba(238,241,249,.85);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#070b16;--pn:#0f1730;--ln:#222d52;--tx:#eef3ff;--mu:#8d9bb8;--a:#6ee7ff;--b:#8b7bff;--ok:#3ddc97;--hd:rgba(7,11,22,.85)}}
+:root[data-theme="dark"]{--bg:#070b16;--pn:#0f1730;--ln:#222d52;--tx:#eef3ff;--mu:#8d9bb8;--a:#6ee7ff;--b:#8b7bff;--ok:#3ddc97;--hd:rgba(7,11,22,.85)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(900px 500px at 10% -10%,color-mix(in srgb,var(--b) 18%,transparent),transparent 60%),radial-gradient(800px 500px at 100% 0,color-mix(in srgb,var(--a) 16%,transparent),transparent 60%),var(--bg);color:var(--tx);font:14.5px/1.5 "Plus Jakarta Sans",system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--hd);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px 28px;background:var(--hd);backdrop-filter:blur(16px);border-bottom:1px solid var(--ln)}
+.logo{display:flex;align-items:center;gap:12px;font-weight:800;font-size:1.15rem}
+.logo b{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,var(--a),var(--b));box-shadow:3px 3px 0 color-mix(in srgb,var(--b) 55%,#000),0 8px 22px color-mix(in srgb,var(--a) 40%,transparent);transform:rotate(-8deg)}
+.logo small{display:block;font-weight:400;font-size:.76rem;color:var(--mu)}
+.bt{display:flex;gap:8px;flex-wrap:wrap}
+button,.btn{font:600 .85rem inherit;font-family:inherit;color:var(--tx);background:var(--pn);border:1px solid var(--ln);padding:9px 15px;border-radius:11px;cursor:pointer}
+button:hover,.btn:hover{border-color:var(--a)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+.pr{background:linear-gradient(135deg,var(--a),var(--b));color:#fff;border:0}
+main{max-width:1240px;margin:0 auto;padding:22px 28px 60px}
+.g{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.s3{grid-column:span 3}.s4{grid-column:span 4}.s5{grid-column:span 5}.s6{grid-column:span 6}.s7{grid-column:span 7}.s8{grid-column:span 8}.s12{grid-column:span 12}
+@media(max-width:960px){.s3{grid-column:span 6}.s4,.s5,.s6,.s7,.s8{grid-column:span 12}}
+@media(max-width:560px){.s3{grid-column:span 12}header,main{padding-left:16px;padding-right:16px}}
+.p{background:var(--pn);border:1px solid var(--ln);border-radius:18px;padding:18px;min-width:0;box-shadow:0 18px 40px -26px rgba(20,30,80,.35)}
+.p h2{margin:0 0 2px;font-size:1rem}
+.sub{color:var(--mu);font-size:.8rem;margin:0 0 12px}
+.tag{font-size:.7rem;font-weight:600;padding:2px 9px;border-radius:99px;border:1px solid var(--ln);color:var(--mu);margin-left:6px;vertical-align:middle}
+.k{display:flex;align-items:center;gap:14px}
+.k b{display:block;font-size:1.8rem;font-weight:800;line-height:1.1}
+.k span{color:var(--mu);font-size:.8rem}
+.cv{position:relative;height:250px}
+.w{overflow:auto;max-height:300px}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th{position:sticky;top:0;background:var(--pn);text-align:left;color:var(--mu);font-weight:600;padding:8px;border-bottom:1px solid var(--ln)}
+td{padding:8px;border-bottom:1px solid var(--ln)}
+.chip{font-size:.72rem;font-weight:600;padding:2px 9px;border-radius:99px;background:color-mix(in srgb,var(--a) 14%,transparent);color:var(--a)}
+.bar{height:6px;border-radius:9px;background:var(--ln);min-width:70px}.bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--a),var(--b))}
+input[type=search]{width:100%;padding:9px 12px;border-radius:10px;border:1px solid var(--ln);background:var(--bg);color:var(--tx);font:inherit;margin-bottom:10px}
+.pj{border:1px solid var(--ln);border-radius:14px;padding:12px 14px}
+.pj h3{margin:0;font-size:.92rem}
+.pj ul{list-style:none;margin:8px 0 0;padding:0}
+.pj li,.lg li{display:flex;align-items:center;gap:9px;padding:4px 0;font-size:.85rem}
+.pj .r{margin-left:auto}
+input[type=checkbox]{width:17px;height:17px;accent-color:var(--ok);cursor:pointer;flex:none}
+input[type=checkbox]:disabled{cursor:default;opacity:.9}
+.lg{list-style:none;margin:0;padding:0;max-height:330px;overflow:auto}
+.lg li{border-bottom:1px solid var(--ln);padding:9px 0;align-items:flex-start}
+.lg time{color:var(--mu);font-size:.78rem;min-width:44px}
+.lg .done{color:var(--mu);text-decoration:line-through}
+.pjs{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+#drop{position:fixed;inset:14px;z-index:30;display:none;place-items:center;border:3px dashed var(--a);border-radius:24px;background:var(--hd);font-size:1.4rem;font-weight:800;pointer-events:none}
+#drop.on{display:grid}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:11px 18px;border-radius:12px;font-weight:600;opacity:0;pointer-events:none;transition:.3s;z-index:40}
+#toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><b></b><div>Internship Console<small>Python Programming Internship Tasks</small></div></div>
+  <div class="bt">
+    <button id="imp" class="pr">Import data</button>
+    <button id="rst">Reset samples</button>
+    <button id="th">Theme</button>
+  </div>
+</header>
+<input type="file" id="fi" accept=".json,.csv" multiple hidden>
+<main>
+  <div class="g">
+    <div class="p s3"><div class="k" id="k1"></div></div>
+    <div class="p s3"><div class="k" id="k2"></div></div>
+    <div class="p s3"><div class="k" id="k3"></div></div>
+    <div class="p s3"><div class="k" id="k4"></div></div>
+
+    <div class="p s5"><h2>Nimbus workspace storage</h2><p class="sub">From the File Organizer’s starter files, grouped by its own categories (MB)</p><div class="cv"><canvas id="c1"></canvas></div></div>
+    <div class="p s7"><h2>Code and docs by project</h2><p class="sub">Real file sizes from the zip (KB)</p><div class="cv"><canvas id="c2"></canvas></div></div>
+
+    <div class="p s7"><h2>Monthly spending<span class="tag">sample data</span></h2><p class="sub" id="cats"></p><div class="cv"><canvas id="c3"></canvas></div></div>
+    <div class="p s5"><h2>Students by department<span class="tag">sample data</span></h2><p class="sub" id="stn"></p><div class="cv"><canvas id="c4"></canvas></div></div>
+
+    <div class="p s12"><h2>Activity checks</h2><p class="sub">Script, README, web version and screenshot are verified from the zip. Tick “Tested end-to-end” as you finish each project.</p><div class="pjs" id="pj"></div></div>
+
+    <div class="p s5"><h2>Activity log</h2><p class="sub">Tick an entry once you’ve confirmed it</p><ul class="lg" id="lg"></ul></div>
+    <div class="p s7"><h2>Locations<span class="tag">sample data</span></h2><p class="sub" id="lcs"></p><div class="w"><table id="lt"></table></div></div>
+
+    <div class="p s12"><h2>Imported files</h2><p class="sub" id="fs"></p><input type="search" id="q" placeholder="Search files…" aria-label="Search files"><div class="w"><table id="ft"></table></div></div>
+  </div>
+</main>
+<div id="drop">Drop .json or .csv to import</div>
+<div id="toast"></div>
+<script>
+const F=[["01_File_Organizer/README.md",620],["01_File_Organizer/index.html",16654],["01_File_Organizer/main.py",1443],["02_Location_Tracker/README.md",494],["02_Location_Tracker/index.html",5632],["02_Location_Tracker/main.py",2249],["03_Expense_Tracker/README.md",356],["03_Expense_Tracker/index.html",5363],["03_Expense_Tracker/main.py",2483],["04_Student_Management/README.md",326],["04_Student_Management/index.html",5666],["04_Student_Management/main.py",2352],["05_Weather_App/README.md",411],["05_Weather_App/index.html",4821],["05_Weather_App/main.py",1731],["README.md",1329],["index.html",3493],["screenshots/00_home.png",84206],["screenshots/01_file_organizer.png",55014],["screenshots/02_location_tracker.png",71591],["screenshots/03_expense_tracker.png",64595],["screenshots/04_student_management.png",65100],["screenshots/05_weather_app.png",48541]];
+const P=[["01_File_Organizer","File Organizer"],["02_Location_Tracker","Location Tracker"],["03_Expense_Tracker","Expense Tracker"],["04_Student_Management","Student Management"],["05_Weather_App","Weather App"]];
+const CATS={Images:['png','jpg','jpeg','gif','bmp','webp','svg'],Documents:['pdf','doc','docx','txt','xlsx','pptx','csv','md'],Videos:['mp4','mkv','mov','avi'],Audio:['mp3','wav','aac'],Archives:['zip','rar','7z','tar','gz']};
+const COL={Images:'#ff6b9d',Documents:'#4da3ff',Videos:'#a66bff',Audio:'#ffb347',Archives:'#3ddc97',Others:'#8d9bb8'};
+const $=s=>document.querySelector(s),V=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=b=>b<1024?b+' B':b<1048576?(b/1024).toFixed(1)+' KB':(b/1048576).toFixed(1)+' MB';
+const ext=n=>{const i=n.lastIndexOf('.');return i>0?n.slice(i+1).toLowerCase():''};
+const cat=n=>{const e=ext(n);for(const[c,l]of Object.entries(CATS))if(l.includes(e))return c;return'Others'};
+const num=v=>(+v).toLocaleString('en',{maximumFractionDigits:0});
+const DEF=()=>({
+ nim:[["photo_01.jpg",2411000],["notes.txt",3200],["song.mp3",5100000],["backup.zip",18400000],["clip.mp4",42800000],["Resume.pdf",184000],["report.docx",96000],["app.py",4200]],
+ exp:[["2026-08-05","Food","Canteen",1450],["2026-08-18","Transport","Metro pass",900],["2026-09-02","Books","Python reference",1250],["2026-09-14","Food","Groceries",2100],["2026-09-27","Internet","Data pack",599],["2026-10-03","Transport","Bus pass",750],["2026-10-12","Books","Lab record",480],["2026-10-21","Food","Canteen",1680],["2026-11-04","Internet","Broadband",799],["2026-11-09","Transport","Cab",640],["2026-11-16","Food","Groceries",1920],["2026-11-22","Books","Stationery",350]],
+ stu:[["Arun Kumar","R2026001","CSE"],["Divya S","R2026002","CSE"],["Priya N","R2026003","CSE"],["Karthik R","R2026004","ECE"],["Meena P","R2026005","ECE"],["Sneha L","R2026006","IT"],["Tarun M","R2026007","IT"],["Rahul V","R2026008","MECH"]],
+ loc:[["Chennai",13.0827,80.2707],["Bengaluru",12.9716,77.5946],["Hyderabad",17.385,78.4867],["Mumbai",19.076,72.8777],["Delhi",28.6139,77.209]],
+ chk:{},
+ log:[{id:'a',t:'05:18',m:'5 Python scripts written, one main.py per project'},{id:'b',t:'05:22',m:'Web versions built for all 5 projects'},{id:'c',t:'05:23',m:'READMEs and 6 screenshots generated'},{id:'d',t:'15:07',m:'File Organizer upgraded to the 3D manager; home page and README updated'}]
+});
+let S;try{S=JSON.parse(localStorage.getItem('dash26'))}catch(e){}
+if(!S||!S.exp)S=DEF();
+const save=()=>{try{localStorage.setItem('dash26',JSON.stringify(S))}catch(e){}};
+let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3200)};
+const note=m=>{S.log.unshift({id:'n'+Date.now(),t:new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}),m});S.log=S.log.slice(0,40);save();lg()};
+const has=(p,f)=>F.some(x=>x[0]===p+'/'+f),shot=p=>F.some(x=>x[0].startsWith('screenshots/'+p.slice(0,2)));
+const items=p=>[["main.py script",has(p,'main.py'),1],["README",has(p,'README.md'),1],["Web version",has(p,'index.html'),1],["Screenshot",shot(p),1],["Tested end-to-end",!!S.chk[p],0]];
+const done=p=>items(p).filter(i=>i[1]).length;
+const ring=(f,s,w)=>{const r=(s-w)/2,c=2*Math.PI*r;return`<svg width="${s}" height="${s}" viewBox="0 0 ${s} ${s}"><circle cx="${s/2}" cy="${s/2}" r="${r}" fill="none" stroke="${V('--ln')}" stroke-width="${w}"/><circle cx="${s/2}" cy="${s/2}" r="${r}" fill="none" stroke="${f>=1?V('--ok'):V('--a')}" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${c*f} ${c}" transform="rotate(-90 ${s/2} ${s/2})"/></svg>`};
+const hav=(a,b,c,d)=>{const R=6371,r=x=>x*Math.PI/180,h=Math.sin(r(c-a)/2)**2+Math.cos(r(a))*Math.cos(r(c))*Math.sin(r(d-b)/2)**2;return 2*R*Math.atan2(Math.sqrt(h),Math.sqrt(1-h))};
+
+function kpis(){
+ const tot=P.reduce((s,p)=>s+done(p[0]),0),mx=P.length*5,fz=F.reduce((s,f)=>s+f[1],0),nz=S.nim.reduce((s,f)=>s+f[1],0),sp=S.exp.reduce((s,e)=>s+e[3],0);
+ $('#k1').innerHTML=ring(tot/mx,64,8)+`<div><b>${tot}/${mx}</b><span>Checks verified</span></div>`;
+ $('#k2').innerHTML=`<div><b>${F.length}</b><span>Files imported · ${fmt(fz)}</span></div>`;
+ $('#k3').innerHTML=`<div><b>${fmt(nz)}</b><span>Nimbus workspace · ${S.nim.length} files</span></div>`;
+ $('#k4').innerHTML=`<div><b>${num(sp)}</b><span>Total spend · ${S.exp.length} expenses</span></div>`;
+}
+let CH={};const mk=(id,c)=>{CH[id]&&CH[id].destroy();CH[id]=new Chart($('#'+id),c)};
+function draw(){
+ if(typeof Chart==='undefined'){document.querySelectorAll('.cv').forEach(e=>e.innerHTML='<p class="sub">Charts need the Chart.js library to load. Check your connection and reload.</p>');return}
+ const a=V('--a'),b=V('--b'),pn=V('--pn');
+ Chart.defaults.color=V('--mu');Chart.defaults.font.family='"Plus Jakarta Sans",system-ui,sans-serif';Chart.defaults.borderColor=V('--ln');
+ const op={responsive:true,maintainAspectRatio:false};
+ const cs={};S.nim.forEach(([n,s])=>{const c=cat(n);cs[c]=(cs[c]||0)+s});
+ mk('c1',{type:'doughnut',data:{labels:Object.keys(cs),datasets:[{data:Object.values(cs).map(v=>+(v/1048576).toFixed(2)),backgroundColor:Object.keys(cs).map(k=>COL[k]),borderColor:pn,borderWidth:3,hoverOffset:10}]},options:{...op,cutout:'66%',plugins:{legend:{position:'right',labels:{usePointStyle:true}},tooltip:{callbacks:{label:c=>` ${c.label}: ${c.raw} MB`}}}}});
+ const G=[...P.map(p=>p[0]),'screenshots','Root'],K=['py','html','md','png'],KC=[a,b,'#12b8a6','#f5a524'];
+ const grp=p=>{const s=p.split('/')[0];return /^\d\d_/.test(s)?s:s==='screenshots'?s:'Root'};
+ mk('c2',{type:'bar',data:{labels:G.map(g=>g.replace(/^\d\d_/,'').replace(/_/g,' ')),datasets:K.map((k,i)=>({label:'.'+k,backgroundColor:KC[i],borderRadius:5,data:G.map(g=>+(F.filter(f=>grp(f[0])===g&&ext(f[0])===k).reduce((s,f)=>s+f[1],0)/1024).toFixed(1))}))},options:{...op,scales:{x:{stacked:true,grid:{display:false}},y:{stacked:true}},plugins:{legend:{labels:{usePointStyle:true}}}}});
+ const m={},ct={};S.exp.forEach(e=>{m[e[0].slice(0,7)]=(m[e[0].slice(0,7)]||0)+e[3];ct[e[1]]=(ct[e[1]]||0)+e[3]});
+ const ms=Object.keys(m).sort();
+ $('#cats').textContent=Object.entries(ct).sort((x,y)=>y[1]-x[1]).map(([k,v])=>k+' '+num(v)).join('  ·  ');
+ mk('c3',{type:'line',data:{labels:ms,datasets:[{label:'Spend',data:ms.map(k=>m[k]),borderColor:a,backgroundColor:a+'26',fill:true,tension:.4,pointRadius:5,pointBackgroundColor:b,borderWidth:3}]},options:{...op,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true}}}});
+ const d={};S.stu.forEach(s=>d[s[2]]=(d[s[2]]||0)+1);
+ $('#stn').textContent=S.stu.length+' students across '+Object.keys(d).length+' departments';
+ mk('c4',{type:'bar',data:{labels:Object.keys(d),datasets:[{data:Object.values(d),backgroundColor:[a,b,'#12b8a6','#f5a524','#ff6b9d','#8d9bb8'],borderRadius:10}]},options:{...op,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,ticks:{precision:0}},x:{grid:{display:false}}}}});
+}
+function checks(){
+ $('#pj').innerHTML=P.map(([p,n])=>{const it=items(p),f=done(p)/5;
+  return`<div class="pj"><div style="display:flex;align-items:center;gap:10px">${ring(f,38,5)}<div><h3>${n}</h3><span class="sub" style="margin:0">${done(p)} of 5 verified</span></div></div><ul>${it.map(i=>`<li><input type="checkbox" ${i[1]?'checked':''} ${i[2]?'disabled':`data-k="${p}"`} aria-label="${i[0]}"><span>${i[0]}</span>${i[2]?'<span class="r chip">auto</span>':''}</li>`).join('')}</ul></div>`}).join('');
+}
+function lg(){
+ $('#lg').innerHTML=S.log.map(l=>`<li><input type="checkbox" data-l="${l.id}" ${S.chk['l'+l.id]?'checked':''} aria-label="Verify entry"><time>${esc(l.t)}</time><span class="${S.chk['l'+l.id]?'done':''}">${esc(l.m)}</span></li>`).join('');
+}
+function locs(){
+ const o=S.loc[0],r=S.loc.map(l=>[l[0],l[1],l[2],hav(o[1],o[2],l[1],l[2])]),mx=Math.max(...r.map(x=>x[3]),1);
+ $('#lcs').textContent='Straight-line distance (Haversine) from '+o[0]+', the first saved location';
+ $('#lt').innerHTML='<thead><tr><th>Name</th><th>Latitude</th><th>Longitude</th><th>Distance</th><th></th></tr></thead><tbody>'+r.map(x=>`<tr><td>${esc(x[0])}</td><td>${x[1]}</td><td>${x[2]}</td><td>${x[3].toFixed(0)} km</td><td><div class="bar"><i style="width:${x[3]/mx*100}%"></i></div></td></tr>`).join('')+'</tbody>';
+}
+function files(){
+ const q=$('#q').value.trim().toLowerCase(),r=F.filter(f=>f[0].toLowerCase().includes(q)).sort((x,y)=>y[1]-x[1]);
+ $('#fs').textContent=r.length+' of '+F.length+' files from File_manager_Internship.zip';
+ $('#ft').innerHTML='<thead><tr><th>File</th><th>Type</th><th>Size</th></tr></thead><tbody>'+(r.map(f=>`<tr><td>${esc(f[0])}</td><td><span class="chip">.${ext(f[0])}</span></td><td>${fmt(f[1])}</td></tr>`).join('')||'<tr><td colspan="3">No files match. Try a different search.</td></tr>')+'</tbody>';
+}
+const all=()=>{kpis();draw();checks();lg();locs();files()};
+
+document.addEventListener('change',e=>{
+ const t=e.target;
+ if(t.dataset.k){S.chk[t.dataset.k]=t.checked;save();note((t.checked?'Verified':'Unchecked')+' end-to-end test: '+P.find(p=>p[0]===t.dataset.k)[1]);checks();kpis()}
+ if(t.dataset.l){S.chk['l'+t.dataset.l]=t.checked;save();lg()}
+});
+$('#q').oninput=files;
+$('#th').onclick=()=>{const dk=document.documentElement.dataset.theme?document.documentElement.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;document.documentElement.dataset.theme=dk?'light':'dark';all()};
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{if(!document.documentElement.dataset.theme)all()});
+$('#rst').onclick=()=>{S=DEF();save();all();toast('Sample data restored')};
+
+function csv(t){const L=t.trim().split(/\r?\n/).map(l=>l.split(',').map(c=>c.trim()));const h=L.shift().map(x=>x.toLowerCase());return L.map(r=>Object.fromEntries(h.map((k,i)=>[k,r[i]])))}
+function put(rows,src){
+ const r=rows&&rows[0];if(!r)return 0;let n=0;
+ if('amount' in r){const x=rows.map(e=>[e.expense_date||e.date,e.category||'Other',e.description||'',+e.amount]).filter(e=>e[0]&&e[3]>0);if(x.length){S.exp=x;n=x.length;note(`Imported ${n} expenses from ${src}`)}}
+ else if('reg_no' in r){const x=rows.map(e=>[e.name,e.reg_no,e.department||'Other']).filter(e=>e[0]&&e[1]);if(x.length){S.stu=x;n=x.length;note(`Imported ${n} students from ${src}`)}}
+ else if('latitude' in r){const x=rows.map(e=>[e.name,+e.latitude,+e.longitude]).filter(e=>e[0]&&Math.abs(e[1])<=90&&Math.abs(e[2])<=180);if(x.length){S.loc=x;n=x.length;note(`Imported ${n} locations from ${src}`)}}
+ else if('size' in r&&'name' in r){const x=rows.filter(e=>e.type!=='folder'&&!isNaN(+e.size)).map(e=>[e.name,+e.size]);if(x.length){S.nim=x;n=x.length;note(`Imported ${n} workspace files from ${src}`)}}
+ return n;
+}
+async function ingest(list){
+ let n=0;
+ for(const f of list){
+  try{const t=await f.text();
+   if(/\.json$/i.test(f.name)){const o=JSON.parse(t);if(Array.isArray(o))n+=put(o,f.name);else[o.expenses,o.students,o.locations,o.nimbus3d].forEach(a=>{if(Array.isArray(a))n+=put(a,f.name)})}
+   else n+=put(csv(t),f.name);
+  }catch(e){toast('Could not read '+f.name+'. Use valid JSON or CSV.')}
+ }
+ if(n){save();all();toast(`Imported ${n} records`)}else toast('Nothing imported. Check the column names: amount, reg_no, latitude or size.');
+}
+$('#imp').onclick=()=>$('#fi').click();
+$('#fi').onchange=e=>{ingest([...e.target.files]);e.target.value=''};
+let dc=0;const dr=$('#drop');
+addEventListener('dragenter',e=>{e.preventDefault();dc++;dr.classList.add('on')});
+addEventListener('dragover',e=>e.preventDefault());
+addEventListener('dragleave',()=>{if(--dc<=0){dc=0;dr.classList.remove('on')}});
+addEventListener('drop',e=>{e.preventDefault();dc=0;dr.classList.remove('on');if(e.dataTransfer.files.length)ingest([...e.dataTransfer.files])});
+all();
+</script>
+</body>
+</html>
